@@ -2,106 +2,77 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width", initial-scale="1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles.css">
     <title>Task Board</title>
 </head>
 <body>
-<div class="whole">
-<div>
-    <h2 class="hero" id="title">TASK BOARD </h2>
-    <p id="line">Stay organized, get things done</p>
-</div>
-<div id="guide">
-    <p>Task Summary</p>
-</div>
-<div class="statusbar">
-    <div class="status-data">
-        <p>Total Tasks</p>
-        <span>5</span>
-    </div>
-    <div class="status-data">
-        <p>Completed</p>
-        <span>2</span>
-    </div>
-    <div class="status-data">
-        <p>High Priority</p>
-        <span>1</span>
-    </div>
-</div>
-<div>
-    <p id="guide">Add a New Task</p>
-</div>
-<form class="formtext">
-    <label for="task">Task Name</label>
-    <input type="text" name="tname" placeholder="Enter a task">
-    <label for="priority" >Priority:</label>
-    <select name="priority">
-        <option>Low</option>
-        <option>Medium</option>
-        <option>High</option>
-    </select>
+<main class="whole">
+    <header>
+        <h2 class="hero" id="title">TASK BOARD</h2>
+        <p id="line">Stay organized, get things done</p>
+    </header>
 
-    <div class="btns">
-        <button type="submit" class="btn">Add</button>
-        <button type="reset" class="rst-btn">Reset</button>
+    <div class="board-layout">
+        <section class="form-panel" aria-labelledby="form-heading">
+            <h3 class="section-heading" id="form-heading">Add a New Task</h3>
+            <form class="formtext">
+                <label for="task-name">Task Name</label>
+                <input id="task-name" type="text" name="tname" placeholder="Enter a task" required>
+                <label for="task-priority">Priority:</label>
+                <select id="task-priority" name="priority">
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
+                <div class="btns">
+                    <button type="submit" class="btn">Add</button>
+                    <button type="reset" class="rst-btn">Reset</button>
+                </div>
+            </form>
+            <p id="server-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="tasks-panel" aria-label="Task summary and task list">
+            <div class="summary-section">
+                <h3 class="section-heading">Task Summary</h3>
+                <div class="statusbar">
+                    <div class="status-data">
+                        <p>Total Tasks</p>
+                        <span id="total-tasks">0</span>
+                    </div>
+                    <div class="status-data">
+                        <p>Completed</p>
+                        <span id="completed-tasks">0</span>
+                    </div>
+                    <div class="status-data">
+                        <p>High Priority</p>
+                        <span id="high-priority-tasks">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="task-list-section">
+                <h3 class="section-heading">Task List</h3>
+                <p id="line2">This is the list of tasks, mark if your task is completed!</p>
+                <div class="table-wrap">
+                    <table class="tabledata">
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Mark</th>
+                                <th>Task Name</th>
+                                <th>Priority</th>
+                                <th>Remove</th>
+                            </tr>
+                        </thead>
+                        <tbody id="task-list"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
     </div>
-</form>
-
-<div>
-    <p id="guide">Task Lists</p>
-    <p id="line2">This is the list of tasks, mark if your task is completed!</p>
-</div>
-
-<div id="line2">
-    
-</div>
-<div class="table-wrap">
-<table class="tabledata">
-    <tr>
-        <th>No.</th>
-        <th>Mark</th>
-        <th>Task Name</th>
-        <th>Priority</th>
-        <th>Remove</th>
-    </tr>
-    <tr>
-        <td>1</td>
-        <td><input type="checkbox" id="check"></td>
-        <td>Install Node js</td>
-        <td>High</td>
-        <td><button type="reset">Delete</button></td>
-    </tr>
-    <tr>
-        <td>2</td>
-        <td><input type="checkbox" id="check"></td>
-        <td>Learn HTML</td>
-        <td>Medium</td>
-        <td><button type="reset">Delete</button></td>
-    </tr>
-    <tr>
-        <td>3</td>
-        <td><input type="checkbox" id="check"></td>
-        <td>Learn CSS</td>
-        <td>Medium</td>
-        <td><button type="reset">Delete</button></td>
-    </tr>
-    <tr>
-        <td>4</td>
-        <td><input type="checkbox" id="check"></td>
-        <td>Learn tailwind </td>
-        <td>Low</td>
-        <td><button type="reset">Delete</button></td>
-    </tr>
-    <tr>
-        <td>5</td>
-        <td><input type="checkbox" id="check"></td>
-        <td>Learn Javascript</td>
-        <td>High</td>
-        <td><button type="reset">Delete</button></td>
-    </tr>
-</table>
-</div>
-</div>
+</main>
+<script src="script.js"></script>
 </body>
 </html>
