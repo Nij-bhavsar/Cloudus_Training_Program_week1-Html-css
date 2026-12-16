@@ -3,20 +3,38 @@
     {
       "name": "Install Node Js",
       "priority": "Medium",
-      "completed": false,
+      "completed": true,
       "id": "UNFArHADpH4"
     },
     {
       "name": "learn linux",
       "priority": "High",
-      "completed": false,
+      "completed": true,
       "id": "Hl_88A-A6GY"
     },
     {
       "name": "MySQL",
       "priority": "Medium",
-      "completed": false,
+      "completed": true,
       "id": "nP3R9xFhK7A"
+    },
+    {
+      "name": "learn Tailwind",
+      "priority": "Low",
+      "completed": true,
+      "id": "0iNfFCGW_YA"
+    },
+    {
+      "name": "Learn CSS",
+      "priority": "Medium",
+      "completed": false,
+      "id": "ThLk3IoEEOc"
+    },
+    {
+      "name": "Learn Javascript",
+      "priority": "High",
+      "completed": true,
+      "id": "BCe0TKSHpds"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
